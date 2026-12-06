@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "The dominant UI library — components, hooks, and one-way data flow for interfaces from dashboards to design tools.",
   year: 2013,
   author: "Jordan Walke (Meta)",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
 
   tldr: [
