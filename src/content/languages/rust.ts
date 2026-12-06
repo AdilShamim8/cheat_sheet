@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["static-typing", "compiled", "memory-safe", "zero-cost", "ownership", "systems", "concurrent"],
   tagline: "A memory-safe systems language with no GC — the modern default for performance-critical, low-latency, and security-sensitive code.",
   year: 2010,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Mozilla (Graydon Hoare)",
 
