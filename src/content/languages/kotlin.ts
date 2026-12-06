@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["static", "jvm", "android", "concise", "coroutines", "functional", "null-safe"],
   tagline: "Statically-typed JVM language with null safety, coroutines, and a conciseness bias — the default for Android and a strong server-side choice via Spring/Ktor.",
   year: 2011,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "JetBrains",
 
