@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["static-typing", "dotnet", "gc", "oop", "enterprise", "backend", "game-dev"],
   tagline: "A statically-typed, multi-paradigm .NET language — the default for Windows desktop, game engines (Unity), and modern back-ends.",
   year: 2000,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Anders Hejlsberg (Microsoft)",
 
