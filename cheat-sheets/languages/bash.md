@@ -1,6 +1,6 @@
 # Bash / Shell
 
-**Category:** Languages · **Tier:** Tier 2 · Domain · **Tags:** shell, scripting, unix, posix, devops, automation, glue · **First released:** 1989 · **Author:** Brian Fox (GNU) · **Last updated:** 2026-11
+**Category:** Languages · **Tier:** Tier 2 · Domain · **Tags:** shell, scripting, unix, posix, devops, automation, glue · **First released:** 1989 · **Author:** Brian Fox (GNU) · **Last updated:** 2026-12
 
 > The Unix shell — glue language for processes, pipes, and files, with a footgun at every turn that bash strict mode tames.
 
@@ -1010,6 +1010,26 @@ jobs:
 10. **When would you use a subshell vs a function vs sourcing?** *(hard)*
 
    Subshell ( cmd; cmd ) — for isolation: variable changes, cwd changes, traps don't leak to parent. Use for 'do this work in a different directory' or 'try this without polluting the shell'. Function — for reusable logic in the current shell: shares variables (use 'local'), faster (no fork). Use for the 90% case. Source (source script.sh or . script.sh) — for loading libraries: defines functions + vars in the current shell. Use for shell RC files and library loaders. NEVER source a script that cd's or modifies env unexpectedly.
+
+11. **Explain subshells and when they silently eat your work.** *(medium)*
+
+   A subshell is a forked shell process: pipeline segments, command substitutions $(...), parenthesized groups ( ... ), and anything under xargs/ssh run in one. Its variables and cd state DIE with it. The bug family: count=0; cat f | while read; do count=$((count+1)); done; echo $count prints 0 — the while lives in the pipeline's subshell (fix: process substitution while read < <(cat f), or awk, or shopt -s lastpipe); find ... | xargs losing quoting on filenames with spaces (fix: -print0 | xargs -0 — say the pair together); and the cd-in-subshell pattern (cd dir && make) which is actually the CORRECT way to avoid leaking directory changes. Interview close: pipe LHS and command substitution fork; state in a fork is gone at its exit — if a variable must survive, do not put its writer in a pipeline.
+
+12. **What are the quoting rules and their failure modes?** *(easy)*
+
+   Double-quoted $var = one word with the value intact (spaces/globs preserved as data); unquoted $var = word-splitting PLUS glob expansion (pathname splitting on IFS, then star expands — the rm -rf $dir disasters when dir contains spaces or globs); single-quoted $var = literal text, the value NEVER used (the cron-job classic where things run but do nothing). The advanced two: double-quoted $@ vs $* (@: separate args, correct for forwarding; *: one joined string, only for display) — and arrays: double-quoted ${arr[@]} for the same reason. Bracket tests need quoting too ([ $x = y ] breaks when x is empty or contains spaces — [[ ]] relaxes but keep the habit). The discipline: quote EVERY expansion except where you explicitly want splitting (for f in $list — an intentional, commented exception). Interview close: unquoted expansion is not a shortcut, it is two hidden operations — split + glob — you did not ask for; the shell grammar bug class is almost entirely this.
+
+13. **How do you make a bash script robust — the production header?** *(medium)*
+
+   The header: shebang via /usr/bin/env bash (PATH-portable), then set -euo pipefail (e: exit on any failure instead of continuing after errors; u: unset variables are errors, not empty strings; pipefail: a pipeline fails if ANY segment fails — without it grep | head masks grep's failure), plus IFS set to newline-tab (shrink word-splitting). Add: shellcheck in CI (the linter that catches 80% of this bug class — say it first, it is the real-world answer), trap cleanup EXIT (guaranteed teardown: temp files, locks, terminal restore), mktemp for temp files (not /tmp/x.pid collisions), flock for concurrency (overlapping cron runs — the classic double-execution incident), and timeout around anything untrusted-slow. The remaining discipline: log with timestamps to stderr (stdout = data, stderr = logs — the pipeability contract), check exit codes you cannot fail on (|| true with a comment why), and -- after option parsing for files starting with dash. Interview close: set -euo pipefail + shellcheck + trap cleanup = the difference between a script and a program.
+
+14. **Explain signals and traps — what happens on Ctrl-C, kill, and kill -9?** *(medium)*
+
+   Ctrl-C = SIGINT to the FOREGROUND PROCESS GROUP (your script AND its children — hence the confusion when your trap did not run because the child got it too; a script can trap INT for cleanup). kill = SIGTERM: the polite request — the receiver can trap it, finish critical work, exit (a well-written daemon does). kill -9 = SIGKILL: untrappable, unignorable, instant kernel-level death — NO trap, NO cleanup, NO flush, half-written files left behind — hence kill -9 is what you do when TERM failed, not the first move. Others worth knowing: HUP (terminal hangup — daemon convention: reload config), EXIT (bash pseudo-signal: fires on normal exit AND on INT/TERM if trapped — the cleanup trap), and the async double-trap race (a second signal during the handler re-triggers; guard with a state variable). Interview close: TERM is a request, KILL is a shot; trap INT/EXIT for cleanup — and remember INT goes to the whole process group, so children need their own handling.
+
+15. **What's the difference between sourcing and executing, and how do you structure a reusable script library?** *(medium)*
+
+   source (.) executes IN THE CURRENT shell: functions and variables land in your session (the pollution + convenience of bashrc-style loading); ./script runs a CHILD process: exported env vars cross, everything else does not, exit status crosses. Structuring a library: pure functions in lib.sh (no side effects, printf to stdout for output, stderr for logs, exit codes for verdicts), guard with a loaded-flag check (idempotent sourcing), provide a main() and the dual-mode idiom — executable when run, a library when sourced (BASH_SOURCE comparison with $0), and never cd/set/trap inside library functions (leave environment mutation to the caller). The testability story: bats for unit tests of shell functions, and the log-to-stderr, data-to-stdout contract makes functions pipeable and composable. Interview close: source = in-process inclusion (functions as API), exec = child process (output as API) — the dual-mode main guard is how a serious shell library ships both.
 
 ## When to Choose This
 
