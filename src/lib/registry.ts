@@ -53,6 +53,7 @@ import numpy from "@/content/ml-ai/numpy";
 import systemDesign from "@/content/systems/system-design";
 import algorithms from "@/content/systems/algorithms";
 import mlFundamentals from "@/content/ml-ai/ml-fundamentals";
+import transformers from "@/content/ml-ai/transformers";
 
 // Topics hub (tools & platforms engineers use daily — grows indefinitely)
 import git from "@/content/topics/git";
@@ -77,7 +78,7 @@ export const ALL_SHEETS: CheatSheet[] = [
   // Tier 3
   objectiveC, perl, lua, julia, matlab, haskell, elixir, clojure, assembly, fortran, vba,
   // ML / AI
-  pytorch, tensorflow, keras, scikitLearn, pandas, numpy, mlFundamentals,
+  pytorch, tensorflow, keras, scikitLearn, pandas, numpy, mlFundamentals, transformers,
   // Topics
   git, docker, linux, networking, devops, react, nodejs, postgresql, redis, kubernetes,
   aiSafety, llmEngineering, cybersecurity,
