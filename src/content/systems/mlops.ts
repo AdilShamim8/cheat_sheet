@@ -190,7 +190,7 @@ def parity_test(model_path, feature_store, sample_requests):
     { title: "Chip Huyen — Designing ML Systems + blog", url: "https://huyenchip.com/machine-learning-systems-design/toc.html", note: "The systems-design companion: data engineering, feature stores, deployment patterns, with real failure stories." },
     { title: "Evidently AI blog", url: "https://www.evidentlyai.com/blog", note: "Drift/monitoring practice — PSI math, thresholds, and what to monitor on each layer." },
     { title: "DVC / lakehouse (Delta/Lakehouse) docs", url: "https://dvc.org/doc", note: "Data versioning and reproducible dataset snapshots — the lineage backbone." },
-    { title: "Uber/Monzo/DoorDash engineering blogs", url: "https://eng.uber.com/michelangelo-palantir-or-m3-coordinating-machine-learning-pipelines-at-scale/", note: "Michelangelo-class posts: how large orgs actually run ML platforms; read 2-3 for the vocabulary." },
+    { title: "kilimchoi/engineering-blogs — the curated list", url: "https://github.com/kilimchoi/engineering-blogs", note: "The canonical index of company engineering blogs; follow 2-3 ML-platform-heavy blogs (DoorDash, Monzo, Netflix) for how large orgs actually run ML platforms." },
   ],
 
   dataTypes: {
