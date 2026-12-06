@@ -199,7 +199,7 @@ THE CLOSE: "What's revivable? Sign-on and level are usually more
 - [Tech Interview Pro / NeetCode roadmap](https://neetcode.io/roadmap) — The pattern-ordered problem set — the practical prep structure this sheet's advice assumes.
 - [Blind / levels.fyi](https://www.levels.fyi/) — Comp bands by company/level/city — the negotiation data layer; calibrate with real conversations, not just site numbers.
 - ['Cracking the Coding Interview' (McDowell)](https://www.crackingthecodinginterview.com/) — The classic book; the 'interview as game' framing + the big-O review chapters remain the best starting mental model.
-- ['Decode and Conquer' / STAR method guides](https://www.decodingtheinterview.com/) — Behavioral-round structure: question families and the STAR payload discipline.
+- [interviewing.io blog — real interview writeups](https://interviewing.io/blog) — Anonymized real interview transcripts with what-actually-works analysis; the behavioral-round section pairs well with STAR discipline.
 - ['System Design Interview' (Alex Xu)](https://bytebytego.com/) — The design-round script in book form: requirements → estimates → trade-offs, per chapter; the vocabulary interviewers expect.
 - [ interviewing.io — mock interviews](https://interviewing.io/) — Real mocks with real interviewers + recorded playback; the only practice that transfers (real conditions, real feedback, real nerves).
 - ['Ten Rules for Negotiating a Job Offer' (Haseeb Qureshi)](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) — The canonical negotiation writeup: the psychology, the mechanics, the multi-offer orchestration — read twice.
