@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["interview", "preparation", "negotiation", "behavioral", "system-design", "career", "meta"],
   tagline: "The meta-game — how preparation, communication protocol, and negotiation strategy determine outcomes that raw skill alone doesn't.",
   year: 2015,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 25,
   author: "Field practice (interview loops at major tech cos; 'Decoding the Technical Interview' lineage)",
 
