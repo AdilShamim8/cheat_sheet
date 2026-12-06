@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["attention", "self-attention", "positional-encoding", "llm", "kv-cache", "scaling", "flash-attention"],
   tagline: "The architecture that ate machine learning — self-attention, the tensor shapes behind every 'Attention Is All You Need' diagram, and the systems tricks that make it scale.",
   year: 2017,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 35,
   author: "Vaswani et al. (Google) + the field since",
 
