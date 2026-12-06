@@ -831,6 +831,57 @@ jobs:
     steps: [helm-upgrade prod --atomic]`,
     },
   ],
+
+  // ─── §12 Functions & callables (pipeline as composition) ──────────
+  functions: [
+    {
+      lang: "yaml",
+      caption: "Reusable workflow — the pipeline 'function' primitive",
+      code: `# .github/workflows/deploy.yml
+jobs:
+  deploy:
+    uses: org/ shared-workflows/.github/workflows/deploy.yml@v3
+    with:
+      environment: staging
+      timeout: 5m
+    secrets: inherit
+
+# A reusable workflow is CI's function call: parameters in,
+# one audited, versioned implementation out. Version-pin (@v3),
+# never @main — a mutable callee redefines every 'caller' silently.`,
+    },
+    {
+      lang: "bash",
+      caption: "Composite step = function over files; template expansion = parameters",
+      code: `deploy() {
+  local env=$1 sha=$2                       # named parameters
+  [[ -z "$env" || -z "$sha" ]] && { echo "usage: deploy ENV SHA" >&2; return 2; }
+  helm upgrade app ./chart --atomic \
+    --set image.tag="$sha" -f "values/$env.yaml"   # arguments flow in here
+  return $?
+}
+
+deploy staging "$(git rev-parse --short HEAD)" || exit 1
+# 'local' keeps variables scoped like a stack frame; 'return' (not exit)
+# keeps the shell alive so the caller can branch on the status code.`,
+    },
+    {
+      lang: "bash",
+      caption: "Retry / backoff wrapper — the decorator of ops scripts",
+      code: `with_backoff() {                      # higher-order: takes a command
+  local attempt=1 max=5 delay=2
+  until "$@"; do
+    (( attempt >= max )) && { echo "FAILED after $max: $*" >&2; return 1; }
+    sleep $delay; delay=$(( delay * 2 )); (( attempt++ ))
+  done
+}
+
+with_backoff kubectl rollout status deploy/api --timeout=30s
+# Wrapping flaky network calls in bounded exponential backoff converts
+# 'randomly red pipelines' into at-most-seconds of extra runtime —
+# but never retry non-idempotent deploys this way.`,
+    },
+  ],
 };
 
 export default sheet;
