@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["static-typing", "compiled", "concurrent", "gc", "backend", "cloud-native", "simple"],
   tagline: "A small, statically-typed, GC'd language with built-in concurrency — the default for cloud-native back-ends and CLIs.",
   year: 2009,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Google (Robert Griesemer, Rob Pike, Ken Thompson)",
 
