@@ -1,6 +1,6 @@
 # Ruby
 
-**Category:** Languages · **Tier:** Tier 2 · Domain · **Tags:** dynamic, interpreted, object-oriented, web, dsl-friendly, rails, scripting · **First released:** 1995 · **Author:** Yukihiro Matsumoto (Matz) · **Last updated:** 2026-11
+**Category:** Languages · **Tier:** Tier 2 · Domain · **Tags:** dynamic, interpreted, object-oriented, web, dsl-friendly, rails, scripting · **First released:** 1995 · **Author:** Yukihiro Matsumoto (Matz) · **Last updated:** 2026-12
 
 > Dynamic, object-oriented language optimized for developer happiness — the engine behind Rails and a king of internal DSLs.
 
@@ -901,6 +901,26 @@ end
 10. **What is a Fiber and when would you use one?** *(medium)*
 
    A Fiber is a cooperative coroutine — you resume it manually, it runs until Fiber.yield, then pauses. They're cheap (~1KB) so you can have 100k+ in a process. They're the building block for async frameworks like Async and Polyphony. The 3.0+ Fiber#scheduler interface lets non-blocking I/O automatically yield to the scheduler, making async code look like sync code (similar to JS async/await but without the keyword).
+
+11. **Explain Ruby's object model — singleton classes and the method lookup path.** *(medium)*
+
+   Every object has a singleton class (hidden, per-instance) created lazily when you define a def obj.method or extend it — class << self is just opening yours. Lookup path (the thing to recite in order): singleton class → its prepended modules → the class → included modules (reverse order) → superclass chain, repeating. That path explains EVERYTHING: class methods are singleton-class methods of the Class object (why def self.f exists), prepended modules beat classes, the last included module wins first, and super follows the SAME flattened path (it's a linear chain after flattening — super in a module calls the class's method, not skips it). The ancestors method prints the flattened chain — say it as your debugging tool. Interview close: 'method_missing' fires only after the full path misses, and respond_to? lies unless you also alias/respond_to_missing — the classic hidden bug in DSL-heavy code.
+
+12. **What's actually in MRI's VM — frames, blocks-as-closures, and why MRI is slow at parallelism?** *(medium)*
+
+   MRI (Matz's Ruby Interpreter → now YARV bytecode VM): parses to AST → compiles to stack-machine bytecode → executes in frame objects holding locals/self/cref. Blocks are closures over the defining context captured cheaply (frame linkage); method procs (define_method) bind differently — the classic capture semantics difference. Parallelism: the GVL (Giant VM Lock, renamed for accuracy) serializes execution of Ruby code in the interpreter; threads exist for IO (GVL dropped on syscalls — the net/http world), Ractors (3.0+) are the actor-model escape: separate heaps with shareable objects and message-copy semantics — real CPU parallelism, but adoption friction kept them niche; for CPU work the pragmatic answer remains multiprocess (fork + queues) or native extensions dropping the GVL (the YJIT note: 3.1+'s JIT is per-method runtime compilation delivering 1.3-2x on real workloads — the speed answer, not the concurrency answer). Interview close: 'MRI optimizes developer joy, not throughput — threads for IO, Ractors/multiprocess for CPU, YJIT for speed; JRuby/TruffleRuby for real threads when deployment allows.'
+
+13. **Blocks, procs, and lambdas — the differences that actually bite?** *(medium)*
+
+   All three are closures (code + captured binding). proc: created by Proc.new or the & shorthand; lenient about arity (extra args nil, missing OK) and early-RETURN semantics — a bare return inside a proc returns from the ENCLOSING METHOD (proc acts like the block it came from); lambda: strict arity (ArgumentError on mismatch) and return just exits the LAMBDA; a 'block' is the inline cousin — not an object until you capture it (yield for implicit, &blk for explicit capture into a proc). The bites: (1) bare return inside a proc in a Rails callback — LocalJumpError or returning from the wrong scope, the #1 hidden bug in this family; (2) arity confusion — a proc silently nil-fills (mismatched refactor doesn't fail loudly); (3) break/next semantics differ between them (next = the value semantics of blocks' last-expression; break exits the iteration). The practical rules: prefer lambda (Method#to_proc behaves lambda-like) when capturing callables, symbol-to-proc (&:upcase) for the mapper idiom, and never a bare return in anything stored as a callable.
+
+14. **How does Rails' magic work — convention over configuration, and what's the load-time story?** *(easy)*
+
+   Rails = a set of DSL-driven code generators over convention: file/class naming (app/models/user.rb → User class — the Class#const_missing hook, via Zeitwerk's autoload), route DSL building a router, AR's macro DSL (has_many writes reflection metadata that the instance methods consult at runtime — attribute methods generated lazily via method_missing + define_method). The load story: Zeit (eager-load in production, lazy in dev + reloading by deletion-of-constant), which fixed the old require-cycle mess. What you should be able to decompile on request: a migration DSL → SQL DDL, validations as before-callback chain, and named scopes as lambda-chained lazy relations (scopes chain by merging WHERE structures — nothing executes until materialization; the N+1 family of bugs is the laziness leaking into view time). Interview close: 'magic = metadata + code generation + conventions — know the three, and any Rails incantation decomposes.'
+
+15. **Monkey-patching and refinements — the discipline?** *(medium)*
+
+   Open classes: reopening String and adding a method mutates EVERY caller's string (invisible global state change). The failure modes: name collisions (two libraries define #blank?), double-loading in dev-reload environments (method redefinition warnings), breaking core invariants (removing #class), and 'who added this method?' archaeology (Module#method_owner, source_location as your forensic tools). The doctrine, in preference order: composition over inheritance-over-foreign-classes; module#prepend when you must wrap (visible ancestors chain — better than silent alias_method chains like the old alias_method_chain era); core_ext directories QUARANTINED in one audited place; and Refinements as the lexically-scoped alternative — activated per-file/class, invisible to the rest (the cost: also confusing, and not usable by method dispatch from other scopes — refinements solve the blast radius, not adoption). Interview close: 'patching is a debt you make other teams pay — a prepend in a quarantine dir with an owner beats every other form; and if the need is 1 method, a helper function beats a String extension.'
 
 ## When to Choose This
 
