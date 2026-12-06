@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["static", "compiled", "flutter", "ui", "jvm-like", "async", "cross-platform"],
   tagline: "Statically-typed, GC'd language purpose-built for UI — the engine behind Flutter, with a sound null-safety system and an isolates-based concurrency model.",
   year: 2011,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Lars Bak & Kasper Lund (Google)",
 
