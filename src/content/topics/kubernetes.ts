@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "The container orchestrator — declarative desired state, self-healing workloads, and the API every cloud speaks.",
   year: 2014,
   author: "Google (Borg lineage), CNCF",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 29,
 
   tldr: [
