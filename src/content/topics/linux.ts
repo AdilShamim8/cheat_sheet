@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["os", "kernel", "shell", "systemd", "processes", "filesystem", "bash"],
   tagline: "The kernel at the heart of most production servers, containers, and embedded systems — and the userspace tooling layered on top.",
   year: 1991,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Linus Torvalds",
 
