@@ -72,7 +72,7 @@ for (const s of sheets) {
 }
 
 // 3) stale-content warning (>12 months since lastUpdated)
-const now = new Date("2026-11");
+const now = new Date();
 for (const s of sheets) {
   if (s.lastUpdated) {
     const [y, m] = s.lastUpdated.split("-").map(Number);
