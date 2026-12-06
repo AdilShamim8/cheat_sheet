@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["static", "compiled", "apple", "ios", "systems", "value-types", "actor"],
   tagline: "Apple's static, type-safe systems language for iOS/macOS — value semantics, protocol-oriented design, and structured concurrency.",
   year: 2014,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Chris Lattner (Apple)",
 
