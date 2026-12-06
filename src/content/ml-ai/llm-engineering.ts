@@ -213,7 +213,7 @@ def eval_feature(runner, cases: list[Case], n: int = 3) -> Report:
     { title: "OpenAI — GPT best practices / cookbook", url: "https://cookbook.openai.com/", note: "Practical recipes: structured output, function calling, RAG patterns, evals." },
     { title: "LilLog — RAG deep-dives (Lilian Weng)", url: "https://lilianweng.github.io/", note: "The best technical reference posts: retrieval, chunking, agent orchestration, hallucination." },
     { title: "Chroma / Pinecone — hybrid search guides", url: "https://www.pinecone.io/learn/hybrid-search-intro/", note: "Dense + sparse fusion, RRF, reranking explained with math and trade-offs." },
-    { title: "Hamel Husain — evals blog", url: "https://hamel.dev/blog/evals/", note: "The practitioner's eval methodology: error analysis before metrics, building golden sets from real traffic." },
+    { title: "Hamel Husain — evals blog", url: "https://hamel.dev/blog/posts/evals/", note: "The practitioner's eval methodology: error analysis before metrics, building golden sets from real traffic." },
     { title: "vLLM docs", url: "https://docs.vllm.ai/", note: "Open serving engine: PagedAttention, continuous batching — how the latency/cost math actually works." },
     { title: "LangChain / LlamaIndex docs", url: "https://python.langchain.com/docs/", note: "The dominant orchestration frameworks; read for patterns, not as architecture law." },
     { title: "Karpathy — Intro to LLMs (video/notes)", url: "https://karpathy.ai/", note: "The clean mental model of tokens/training/scaling for engineers coming from outside ML." },
