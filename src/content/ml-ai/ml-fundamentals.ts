@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["supervised", "bias-variance", "regularization", "gradient-descent", "evaluation", "features", "interview"],
   tagline: "The theory that survives every framework change — learning theory, loss functions, regularization, evaluation, and the diagnosis loop.",
   year: 1957,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 35,
   author: "Statistical learning lineage (Vapnik, Hastie/Tibshirani, Bishop)",
 
