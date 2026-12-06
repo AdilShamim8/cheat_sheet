@@ -131,7 +131,7 @@ for (const s of ALL_SHEETS) {
 }
 
 let idx = "# Cheat Sheet — Complete Reference Collection" + NL + NL;
-idx += "**46 expert-level cheat sheets** exported from [cheat_sheet](https://github.com/AdilShamim8/cheat_sheet) · live site: <https://cheat-sheet-drab-rho.vercel.app> · exported " + new Date().toISOString().slice(0, 10) + NL + NL;
+idx += "**" + ALL_SHEETS.length + " expert-level cheat sheets** exported from [cheat_sheet](https://github.com/AdilShamim8/cheat_sheet) · live site: <https://cheat-sheet-drab-rho.vercel.app> · exported " + new Date().toISOString().slice(0, 10) + NL + NL;
 for (const cat of CATEGORIES) {
   const sheets = ALL_SHEETS.filter(s => s.category === cat.slug);
   if (!sheets.length) continue;
