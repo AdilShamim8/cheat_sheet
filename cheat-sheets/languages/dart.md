@@ -1,6 +1,6 @@
 # Dart
 
-**Category:** Languages · **Tier:** Tier 2 · Domain · **Tags:** static, compiled, flutter, ui, jvm-like, async, cross-platform · **First released:** 2011 · **Author:** Lars Bak & Kasper Lund (Google) · **Last updated:** 2026-11
+**Category:** Languages · **Tier:** Tier 2 · Domain · **Tags:** static, compiled, flutter, ui, jvm-like, async, cross-platform · **First released:** 2011 · **Author:** Lars Bak & Kasper Lund (Google) · **Last updated:** 2026-12
 
 > Statically-typed, GC'd language purpose-built for UI — the engine behind Flutter, with a sound null-safety system and an isolates-based concurrency model.
 
