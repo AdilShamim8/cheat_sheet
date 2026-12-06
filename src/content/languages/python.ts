@@ -847,6 +847,31 @@ exclude_lines = [
     { q: "What does '__init__' do vs '__new__'?", a: "'__new__' creates the instance (it's a staticmethod that returns an object); '__init__' initializes it. You rarely override '__new__' — only for immutable types (str, tuple, int), singletons, or metaclass tricks. For normal classes, just use '__init__'.", difficulty: "medium" },
     { q: "How does Python's import system work?", a: "Imports are cached in 'sys.modules' — the second import of 'x' returns the cached module object without re-executing. 'import a.b.c' imports a, then a.b, then a.b.c, binding each as an attribute. 'from x import y' binds 'y' in the current namespace. Circular imports work only if the cycle is broken by deferring one side to function-level imports.", difficulty: "hard" },
     { q: "What's a metaclass and when would you use one?", a: "A metaclass is a class whose instances are classes — it customizes class creation. 'type' is the default metaclass. Use cases: registering classes, enforcing class-level invariants, auto-generating methods (Django ORM, Pydantic). Most code should use class decorators or '__init_subclass__' instead — they're simpler.", difficulty: "hard" },
+    {
+      q: "Why does the GIL still exist, and what is actually happening with free-threading?",
+      a: "The GIL serializes bytecode execution to protect CPython's memory management (refcounting) from races. Removing it naively breaks every C extension that assumed serialization — that's the 20-year reason it persisted. PEP 703 (nogil, 2023) made it OFFICIAL experimental in 3.13 as a separate 'python3.13t' free-threaded build; 3.14 shipped the official (still experimental, opt-in) free-threaded build and PEP 779 accepted it as supported. The honest 2026 answer: default CPython still HAS the GIL; free-threaded builds are real and improving but ecosystem C-extension compatibility is still maturing — check whether your deployment uses the 't' build. Meanwhile the practical story is unchanged: CPU-bound parallelism → multiprocessing or native extensions releasing the GIL (NumPy); IO-bound concurrency → asyncio/threads (GIL released during IO).",
+      difficulty: "medium",
+    },
+    {
+      q: "What actually happens during module import, and why are circular imports a runtime problem?",
+      a: "import triggers: sys.modules cache check → finders locate source → compile to bytecode (cached in __pycache__) → EXECUTE module top-level in a fresh namespace → bind the name. Circular imports fail because module A's top-level does 'from B import thing' while B is MID-EXECUTION (its namespace exists but is incomplete) — 'thing' isn't defined yet → ImportError. The module cache makes the partial namespace visible, which is exactly why the error is confusing. Fixes: restructure to break the cycle (best), import inside functions (deferred to call time), or import the MODULE and use attribute access (B.thing resolves at use, when B is complete). The interview signal: explain it in terms of 'top-level code runs at import, and half-executed namespaces' — that's the mechanism, not the folklore.",
+      difficulty: "medium",
+    },
+    {
+      q: "How do descriptors and __getattr__/__getattribute__ interact — what's the attribute lookup order?",
+      a: "Order: data descriptors on the type (defines __set__/__delete__, e.g. property) → instance __dict__ → non-data descriptors/attributes on the type (functions, most) → __getattr__ as last resort. __getattribute__ is called for EVERY lookup (the hook that runs this machinery — overriding it is how you break things subtly). Practical consequences: properties beat instance dict (so obj.__dict__['x']=v doesn't bypass a property — though object.__setattr__ direct manipulation can), functions beat instance dict only via the descriptor protocol on the CLASS (that's why methods live on types), and __getattr__ fires only on failure — making it the cheap customization point. This chain is the whole story behind 'why does X work': properties, methods, classmethod/staticmethod, ORM field objects — all descriptor machinery.",
+      difficulty: "hard",
+    },
+    {
+      q: "asyncio: when does it beat threads, and what's the one mistake that ruins it?",
+      a: "asyncio wins on CONCURRENCY-SCALE of IO: one thread, thousands of sockets, at ~microseconds per task-switch vs ~ms of OS thread overhead — that's the entire trade: high fan-out IO-bound workloads (proxies, scrapers, websockets, gateways). It LOSES on CPU-bound (no parallelism — one thread!) and on low fan-out (threads are simpler and fine). The mistake that ruins it: a blocking call inside the event loop (requests, time.sleep, a sync DB driver, heavy CPU work) — the whole reactor stalls, every task freezes, latency spikes across everything. Discipline: every IO goes through await-capable libs (aiohttp, asyncpg), CPU work goes to executors/processes, and timeouts wrap everything. The interview depth point: cancellation is the under-designed part — tasks get CancelledError at await points only, so finally/except must handle it, and 'shield()' protects what shouldn't die mid-flight.",
+      difficulty: "medium",
+    },
+    {
+      q: "What do you reach for when Python is 'too slow', in order?",
+      a: "The ladder: (1) profile first (cProfile/pyinstrument) — 90% of the time it's one hot function or an O(n²) in disguise, and algorithm/data-structure fixes are free; (2) the stdlib/NumPy vectorization — moving loops into C-speed library calls, usually the single biggest honest win for numeric work; (3) caching/memoization when the workload repeats; (4) multiprocessing for CPU-parallelism (workers, not threads — GIL); (5) Cython/PyO3 for the one hot function in compiled code — PyO3's arc for Rust is the 2020s' standard answer; (6) rewrite the SERVICE boundary (queue + Go/Rust) when the module outgrew Python. What you never do: micro-optimize Python-level loops (attribute caching, local-variable tricks) before profiling — 10x less value than any rung above and it rots readability. The senior tell: say 'profile first' unprompted; every optimization story starts with a measurement.",
+      difficulty: "easy",
+    },
   ],
 
   // ─── §20 Comparisons ───────────────────────────────────────────────
