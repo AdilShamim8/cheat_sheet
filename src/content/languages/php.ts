@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["dynamic", "interpreted", "web", "backend", "laravel", "scripting", "shared-nothing"],
   tagline: "Web-first dynamic language powering ~75% of the web — shared-nothing request model, opcache-fast, with Laravel as the dominant framework.",
   year: 1995,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Rasmus Lerdorf",
 
