@@ -1,6 +1,6 @@
 # C
 
-**Category:** Languages · **Tier:** Tier 1 · Core · **Tags:** static-typing, compiled, systems, manual-memory, portable, low-level · **First released:** 1972 · **Author:** Dennis Ritchie · **Last updated:** 2026-11
+**Category:** Languages · **Tier:** Tier 1 · Core · **Tags:** static-typing, compiled, systems, manual-memory, portable, low-level · **First released:** 1972 · **Author:** Dennis Ritchie · **Last updated:** 2026-12
 
 > Portable assembly with types — the lingua franca of operating systems, embedded systems, and FFI boundaries.
 
@@ -857,6 +857,26 @@ extern int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
 10. **When is C still the right choice in 2025?** *(medium)*
 
    Kernels and OS internals (Linux, Windows NT, XNU), embedded firmware, language runtimes (CPython, Lua, SQLite), FFI substrate for higher-level languages, libraries needing a stable cross-language ABI. Avoid C for new application-level code — Rust, Zig, or Go are usually safer and equally fast. The C ecosystem is the foundation everything else stands on.
+
+11. **What actually happens at startup before main() runs?** *(medium)*
+
+   The kernel loads the ELF: interpreter (ld.so) maps the binary, maps shared libraries, processes relocations (lazy binding by default — PLT entries resolve on first call), then jumps to the entry point (_start, NOT main). _start sets up argc/argv/envp/auxv and calls libc's init: static initializers (.init_array — C++ constructors and __attribute__((constructor)) functions run here), stdio setup (stdout buffering set per isatty), TLS init. THEN main runs. Why it matters: bugs here are exotic but real — crashes BEFORE main = a bad static constructor or relocation issue (ldd/ltrace/r2 territory); buffering explains 'printf before crash not visible' (stdout line-buffered on tty, fully-buffered redirected — setbuf or fflush before abort); and the atexit/destructor ordering story runs at exit symmetrically (destructors, .fini_array, stdio flush — why a crash skips flushes and output vanishes).
+
+12. **Explain declaration vs definition and why C needs prototypes — the ODR in C terms.** *(easy)*
+
+   Declaration announces name+type ('int f(int);'), definition provides the body/instance (the code, the storage). Headers carry declarations for OTHER TUs to type-check against; the ONE definition lives in exactly one .c file. C (like C++) has the One Definition Rule but WITHOUT the compiler enforcing it — TUs compile independently, the linker sees duplicate symbols only if you're lucky (duplicate function definitions = link error; duplicate STRUCT definitions in headers with the same tag are silent; tentative definitions (uninitialized globals) can silently merge across TUs by common-symbol semantics). The failure grammar: 'undefined reference' = declaration without definition (or a missing extern, or name mangling mismatch in C++); 'duplicate symbol' = definition in more than one place — typically something non-inline defined in a header (functions in headers NEED static or inline). The discipline: headers = declarations + macros + static-inline; all definitions in .c; every header self-contained (include what you use).
+
+13. **What's the const/volatile story — when is each load-bearing?** *(medium)*
+
+   const: contract of intent — read-only through this path; as a function parameter it documents + enables optimization (const int* vs int* const distinction: pointee-const vs pointer-const). const is NOT a security guarantee (casts exist), it's an interface contract + optimizer info. volatile: 'this access has observable side effects — do the load/store EXACTLY as written' — kills register-caching of that object. The real uses: memory-mapped hardware registers (reads/writes ARE the device interaction), signals between handlers and main flow (sig_atomic_t), setjmp/longjmp locals. The misunderstanding to kill: volatile is NOT a threading primitive — it provides NO atomicity or ordering (use atomics/memory barriers); 'volatile for shared flags' is the classic wrong answer that sounds right. The combo that IS correct: 'volatile sig_atomic_t flag' for signal handlers only. Interview close: 'const buys optimization and documentation; volatile buys NOTHING except honesty about side-effectful accesses — and neither is a memory model.'
+
+14. **How do you debug a segfault in production, systematically?** *(medium)*
+
+   Order of operations: (1) get the CORE DUMP (ulimit -c unlimited / systemd-coredump; the binary + core + the EXACT libs) — a segfault you can't reproduce is only debuggable from the core; (2) gdb core: backtrace/bt full — the faulting frame + the poisoned data; (3) classify the fault from the address: near-NULL deref (NULL-ish + offset = a NULL pointer in a struct access — look at what should have initialized it), wild pointer (0xdeadbeef-ish = uninitialized/garbage/heap corruption — ASan territory), stack smash (canary/ABI issues); (4) if it's heap corruption not the fault site: ASan or glibc MALLOC_CHECK_/mtrace on the workload (the corruption happened EARLIER than the crash); (5) reverse: when was memory freed/overwritten — ASan's use-after-free/overflow tells you exactly. The tooling story: -g builds always kept (even release: symbols ship separately), symbol servers, and compile with -fsanitize=address,undefined in CI smoke runs to catch the class pre-prod. The discipline that scores: segfaults are EVIDENCE, not random — classify by address, then choose the sanitizer.
+
+15. **Why is alignment a real issue, and what does the compiler actually do about it?** *(hard)*
+
+   CPUs access memory most efficiently at natural boundaries (an aligned 4-byte load = one instruction); unaligned access is either slow (x86: works with penalty), traps (older ARM, SPARC), or needs special instructions. The C contract: struct members get padding to their alignment; the struct's alignment = max member alignment; malloc returns 16-aligned always; stack variables are aligned by the compiler. The bugs this grammar predicts: (1) casting a char buffer to a struct pointer (buffer + misaligned cast = UB even on x86 per the standard, and trap on strict platforms — memcpy is the fix); (2) packed structs (__attribute__((packed))) drop padding — needed for wire formats, but member references become potentially-unaligned: take unaligned access explicitly via memcpy or attribute((aligned(1))) handling; (3) SIMD alignment (aligned_alloc for AVX 32/64-byte — movaps fault on misalignment); (4) atomic alignment REQUIREMENTS (atomics on misaligned addresses trap on some archs — lock-free ring buffers must mind the alignment of the slot array). Interview close: alignment is why you never reinterpret_cast buffers into structs (memcpy in, values out) and why wire-format libraries generate packed+accessor code.
 
 ## When to Choose This
 
