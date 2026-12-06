@@ -189,7 +189,7 @@ def parity_test(model_path, feature_store, sample_requests):
 - [Chip Huyen — Designing ML Systems + blog](https://huyenchip.com/machine-learning-systems-design/toc.html) — The systems-design companion: data engineering, feature stores, deployment patterns, with real failure stories.
 - [Evidently AI blog](https://www.evidentlyai.com/blog) — Drift/monitoring practice — PSI math, thresholds, and what to monitor on each layer.
 - [DVC / lakehouse (Delta/Lakehouse) docs](https://dvc.org/doc) — Data versioning and reproducible dataset snapshots — the lineage backbone.
-- [Uber/Monzo/DoorDash engineering blogs](https://eng.uber.com/michelangelo-palantir-or-m3-coordinating-machine-learning-pipelines-at-scale/) — Michelangelo-class posts: how large orgs actually run ML platforms; read 2-3 for the vocabulary.
+- [kilimchoi/engineering-blogs — the curated list](https://github.com/kilimchoi/engineering-blogs) — The canonical index of company engineering blogs; follow 2-3 ML-platform-heavy blogs (DoorDash, Monzo, Netflix) for how large orgs actually run ML platforms.
 
 ## Data Types Deep Dive
 
