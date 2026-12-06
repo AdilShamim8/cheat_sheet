@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["declarative", "query-language", "relational", "database", "set-based", "ansi", "analytics"],
   tagline: "Declarative set-based query language for relational databases — the universal data interface, surviving four decades of NoSQL challenges.",
   year: 1974,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Donald Chamberlin & Raymond Boyce (IBM)",
 
