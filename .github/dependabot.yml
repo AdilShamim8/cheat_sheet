@@ -1,8 +1,8 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule: { interval: weekly }
+  # NOTE: npm/yarn ecosystem removed — this repo locks with bun.lock, which
+  # Dependabot cannot update (its npm updater kept failing without a
+  # package-lock.json). Track dependency updates manually via `bun outdated`.
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
