@@ -256,6 +256,22 @@ cat /proc/sys/fs/file-nr
     ],
   },
 
+  // ─── §9 Operators & expressions (the shell grammar) ───────────────
+  operators: [
+    { syntax: "cmd1 && cmd2", behavior: "AND-list: run cmd2 only if cmd1 exits 0. The exit status of the last command run decides.", when: "Guard every mutation: 'mkdir -p dir && cd dir'. Never chain with ';' when later steps depend on earlier success." },
+    { syntax: "cmd1 || cmd2", behavior: "OR-list: run cmd2 only if cmd1 fails (non-zero exit). Fallback / default-value idiom.", when: "'cd \"$dir\" || exit 1' in scripts; 'command -v jq >/dev/null || sudo apt-get install -y jq'." },
+    { syntax: "cmd1 ; cmd2", behavior: "Sequential list: run both regardless of outcome. Exit status is the last command's.", when: "Interactive convenience only. In scripts it hides failure — prefer '&&' or 'set -e'." },
+    { syntax: "cmd1 | cmd2", behavior: "Pipeline: stdout of cmd1 feeds stdin of cmd2; all stages start at once. Exit status is the last command's (unless pipefail).", when: "Filters: 'ps aux | grep java'. Always 'set -o pipefail' in scripts or you mask mid-pipeline failures." },
+    { syntax: "> file  ·  >> file", behavior: "Redirect stdout, truncating vs appending. Opens with O_CREAT|O_TRUNC vs O_APPEND.", when: "'>>' for logs you want to keep; '>' silently destroys — 'set -o noclobber' guards against accidental clobber." },
+    { syntax: "2>&1  ·  &> file", behavior: "Duplicate stderr onto stdout's descriptor (2>&1), or redirect both streams to one file. Order matters: 'cmd >f 2>&1' works; '2>&1 >f' sends stderr to the old stdout (the tty).", when: "Capture complete logs: 'cmd > run.log 2>&1'. Debug cron jobs whose mail delivery you can't see: redirect inside the crontab entry." },
+    { syntax: "$(cmd)", behavior: "Command substitution: run cmd, insert its stdout, trailing newlines stripped. Modern, nestable replacement for backticks.", when: "'n=$(ls | wc -l)'. Word-splitting applies on use — always quote: \"$(...)\"." },
+    { syntax: "<(cmd)  ·  >(cmd)", behavior: "Process substitution: gives cmd's stream a /dev/fd/N path another process can open. No temp file, works across processes.", when: "'diff <(ssh a cat /etc/fstab) <(ssh b cat /etc/fstab)' — compare remote files without copying them first." },
+    { syntax: "cmd &  ·  cmd1 & cmd2", behavior: "Background execution: shell forks and doesn't wait; job gets its own job-control id. Second form runs cmd1 in background while cmd2 continues immediately.", when: "'gzip big.log &' fire-and-forget. In scripts 'wait' before exiting so failures aren't lost — or 'nohup'/'setsid' to detach fully." },
+    { syntax: "!!  ·  !$", behavior: "History expansion: '!!' = previous command (sudo !!); '!$' = its last argument.", when: "Interactive speed tricks — 'sudo !!' after a permission denial. Scripts (non-interactive shells) never expand history." },
+    { syntax: "case x in a) ... ;; esac", behavior: "Pattern-match dispatcher — glob patterns per arm, ';;' terminates an arm (not 'break'). '*)' arm is the default.", when: "Argument parsing in POSIX sh where no arrays exist; dispatch on $1 in wrapper scripts." },
+    { syntax: "{ a; b; }  vs  (a; b)", behavior: "Braces group commands in THIS shell (needs trailing ';' and a space after '{'); parens fork a subshell — variable changes vanish with it.", when: "'{ read f; echo \"$f\"; } < file' shares variables; '(cd /tmp && tar ...)' keeps your cwd untouched." },
+  ],
+
   // ─── §10 Input / Output ────────────────────────────────────────────
   inputOutput: [
     {
