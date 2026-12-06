@@ -1,6 +1,6 @@
 # JavaScript
 
-**Category:** Languages · **Tier:** Tier 1 · Core · **Tags:** dynamic, interpreted, web, async, event-loop, frontend, backend · **First released:** 1995 · **Author:** Brendan Eich · **Last updated:** 2026-11
+**Category:** Languages · **Tier:** Tier 1 · Core · **Tags:** dynamic, interpreted, web, async, event-loop, frontend, backend · **First released:** 1995 · **Author:** Brendan Eich · **Last updated:** 2026-12
 
 > The only native language of the browser — runs the web front-end and, via Node.js, a vast slice of back-ends and tooling.
 
@@ -870,6 +870,26 @@ export default defineConfig({
 10. **How do you avoid callback hell / pyramid of doom?** *(easy)*
 
    Three ways: (1) named functions instead of anonymous — each callback is a flat function. (2) async/await — linear flow with try/catch. (3) Promise chains with `.then` — flat but still promise-y. Modern code uses async/await exclusively; callbacks are only for event emitters and pre-Promise APIs.
+
+11. **Explain the event loop's task/microtask ordering — what executes when?** *(medium)*
+
+   One pass of the loop: run the current macrotask (script, timer callback, IO callback) → drain the ENTIRE microtask queue (promise .then/.catch/.finally, queueMicrotask, MutationObserver) → render (if it's time, rAF callbacks) → next macrotask. Consequences interviewers probe: (1) a resolved promise's .then runs BEFORE any setTimeout(fn,0) — microtask always beats macrotask; (2) a microtask that queues microtasks keeps draining — render can be starved (the classic jank bug: infinite .then chain blocks paint); (3) await is sugar: async functions are scheduled as microtasks at each await. The one-liner: 'microtasks drain to empty between every macrotask; timers are macrotasks; promises are microtasks.' If asked about starvation: only macrotasks have their turn GUARANTEED — a microtask flood can defer timers and rendering indefinitely.
+
+12. **What's a closure, and what's the classic loop-capture bug and its fixes?** *(easy)*
+
+   A closure is a function that keeps a live reference to its defining scope's bindings — the scope object survives after the outer call returns because the inner function holds it. The bug: 'for (var i...) setTimeout(()=>log(i))' logs the FINAL i for all — var is function-scoped, one binding shared by every closure, read when the callbacks RUN (after the loop). Fixes in evolution order: IIFE-immediately-invoked wrapper (var era, create a new scope per iteration) → let (block-scoped: a NEW binding per iteration — the modern answer, explain that it's spec'd as per-iteration binding, not a 'quirk') → for...of over values. The mechanism interviewers actually want: closures capture VARIABLES (bindings), not VALUES — everything about the bug and the fixes follows from that one sentence. Bonus: this is also why closures leak memory when long-lived (listeners holding big scopes).
+
+13. **Prototype chain vs class syntax — what actually happens with `class`?** *(medium)*
+
+   class is (mostly) syntax over the prototype system: methods go to the prototype (shared, non-enumerable), the constructor is the function, extends wires Object.setPrototypeOf between constructors and sets the prototype link, super calls are mandated. What it ADDS beyond sugar: strict mode always, non-constructor call throws, static methods, private fields (#x — real privacy via spec, not convention), and cleaner syntax for extends/composition. What remains underneath: instance properties live on the object, methods on the prototype; `instanceof` still checks the chain; mixins are still Object.assign-on-prototypes or composition functions. The interview trap to avoid: calling class 'real classes with inheritance semantics like Java' — there's no encapsulated state boundary, fields are still just properties, and delegation (prototype chain) is still the mechanism — the mental model that predicts behavior is the chain, not the class diagram.
+
+14. **== vs ===, and what are the actual coercion rules people die on?** *(medium)*
+
+   === no coercion, types must match (NaN !== NaN is the one quirk). == coerces when types differ — the rules that matter: number-vs-string coerces the string; boolean-vs-anything coerces the boolean FIRST to number (so [] == true is false but [] == false is true-ish territory — the paradox pairs are all boolean first); null == undefined is true and null/undefined coerce with nothing else; objects coerce via valueOf/toString when compared to primitives. The pairs people die on: [] == false (true), '0' == false (true), [] == '' (true), [0] == '' (true), null >= 0 (true — relational operators convert null to 0, but null == 0 is false!). Practical doctrine: use === always EXCEPT the explicit idiom x == null (covers both null and undefined in one check — the one sanctioned use). And the deeper point: relational operators (<, >=) do ToPrimitive coercion on objects — Date comparisons work because of it — so 'avoid ==' isn't the full truth, it's 'know the 3 sanctioned patterns.'
+
+15. **How does `this` get bound, and what breaks it?** *(medium)*
+
+   this is set by the CALL, four ways: (1) method call — obj.fn() binds obj; (2) plain/global call — undefined in modules, globalThis in scripts; (3) new — the fresh object; (4) explicit — call/apply/bind. The breaks: detaching a method (const f = obj.fn; f() — lost the receiver; happens everywhere with callbacks/passing functions around) and arrow functions DON'T bind this — they inherit it lexically (the fix for detaching inside methods). The fixes: bind at detach time, wrap in arrow at call site, or use Function.prototype.bind once in constructor for stable handlers. Class fields twist: 'handler = () => {}' as a CLASS FIELD binds this per-instance at construction — auto-bound methods, at the cost of per-instance functions (no prototype sharing). The one-liner: 'this is a parameter of the call, not a property of the function — arrows close over the caller's this because they have no binding slot.'
 
 ## When to Choose This
 
