@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["dsa", "big-o", "graph", "dynamic-programming", "sorting", "interview", "complexity", "patterns"],
   tagline: "The interview canon — complexity analysis, core data structures, algorithm families, and the pattern-matching that turns unknown problems into known ones.",
   year: 1960,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 40,
   author: "Classical computer science (Knuth, CLRS, Sedgewick lineages)",
 
