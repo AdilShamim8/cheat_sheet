@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["appsec", "owasp", "authn", "crypto", "threat-modeling", "incident-response", "zero-trust", "interview"],
   tagline: "Building and breaking systems safely — threat modeling, the exploit canon, authentication/crypto done right, and incident response as engineering.",
   year: 1970,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 35,
   author: "Field practice (OWASP, NIST, SANS lineages)",
 
