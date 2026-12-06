@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["dynamic", "interpreted", "object-oriented", "web", "dsl-friendly", "rails", "scripting"],
   tagline: "Dynamic, object-oriented language optimized for developer happiness — the engine behind Rails and a king of internal DSLs.",
   year: 1995,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Yukihiro Matsumoto (Matz)",
 
