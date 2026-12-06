@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "The advanced open-source relational database — MVCC, rich types, and the engine behind everything from SaaS to analytics.",
   year: 1996,
   author: "PostgreSQL Global Development Group",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
 
   tldr: [
