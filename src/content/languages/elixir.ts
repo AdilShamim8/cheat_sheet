@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["functional", "dynamic", "beam", "actor-model", "concurrent", "fault-tolerant", "compiled"],
   tagline: "Ruby-flavored syntax on Erlang's BEAM VM — for systems that must serve millions of WebSocket connections without dropping them.",
   year: 2011,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "José Valim",
 
