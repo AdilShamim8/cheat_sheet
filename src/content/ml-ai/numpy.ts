@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "The N-dimensional array library — the memory layout and vectorized kernel everything in Python data runs on.",
   year: 2006,
   author: "Travis Oliphant (from Numeric/NumArray lineage)",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 27,
 
   tldr: [
