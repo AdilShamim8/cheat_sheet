@@ -54,6 +54,7 @@ import systemDesign from "@/content/systems/system-design";
 import algorithms from "@/content/systems/algorithms";
 import mlFundamentals from "@/content/ml-ai/ml-fundamentals";
 import transformers from "@/content/ml-ai/transformers";
+import mlops from "@/content/systems/mlops";
 
 // Topics hub (tools & platforms engineers use daily — grows indefinitely)
 import git from "@/content/topics/git";
@@ -83,7 +84,7 @@ export const ALL_SHEETS: CheatSheet[] = [
   git, docker, linux, networking, devops, react, nodejs, postgresql, redis, kubernetes,
   aiSafety, llmEngineering, cybersecurity,
   // Systems
-  systemDesign, algorithms,
+  systemDesign, algorithms, mlops,
 ];
 
 export const SHEETS_BY_SLUG: Record<string, CheatSheet> = Object.fromEntries(
