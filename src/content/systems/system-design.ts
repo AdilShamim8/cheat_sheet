@@ -7,7 +7,7 @@ const sheet: CheatSheet = {
   tier: "sys",
   tags: ["distributed-systems", "scalability", "availability", "latency", "caching", "sharding", "consistency"],
   tagline: "Designing distributed systems — the concepts that outlast any single framework, cloud, or interview cycle.",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 26,
 
   tldr: [
