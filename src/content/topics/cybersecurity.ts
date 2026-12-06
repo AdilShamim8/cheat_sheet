@@ -59,7 +59,7 @@ def get_owned_order(order_id: int, user=Depends(current_user), db=Depends(sess))
 # The rule interviewers want: authorization decisions bind to the
 # RESOURCE in the data layer — a scoped query — not to the route or
 # to an ID the client sent. One endpoint missed = IDOR = the most
-// common finding in every bug bounty report.`,
+# common finding in every bug bounty report.`,
     },
     {
       lang: "python",
@@ -82,8 +82,8 @@ def orders_for(db: sqlite3.Connection, email: str, status: str):
 #   run(f"ffmpeg -i {src} -vf {f} {out}", shell=True)  → ;rm -rf
 #   f"SELECT ... WHERE email = '{email}'"  → ' OR '1'='1
 # The one idea behind every injection fix: keep DATA out of the
-// interpreter's grammar — argv list, prepared statements, context-aware
-// output encoding. Escaping is the fallback when binding is impossible.`,
+# interpreter's grammar — argv list, prepared statements, context-aware
+# output encoding. Escaping is the fallback when binding is impossible.`,
     },
     {
       lang: "python",
@@ -110,13 +110,13 @@ class SessionStore:
         return time.time() - issued < absolute   # + per-request idle check
 
 # Facts to narrate: (1) tokens from secrets.* (CSPRNG) — never uuid4()
-// for secrets is fine for IDs, weak for tokens is a myth, but random
-// module is ALWAYS wrong (Mersenne Twister is predictable);
+# for secrets is fine for IDs, weak for tokens is a myth, but random
+# module is ALWAYS wrong (Mersenne Twister is predictable);
 # (2) rotate on privilege change (post-login) — kills session-fixation;
 # (3) absolute lifetime cap, not just idle timeout;
 # (4) store hashed server-side if DB-backed (treat like passwords);
 # (5) SameSite=Lax + HttpOnly + Secure cookie attributes — the trio
-// that blunts CSRF and XSS exfiltration.`,
+# that blunts CSRF and XSS exfiltration.`,
     },
     {
       lang: "python",
@@ -138,9 +138,9 @@ def login(user, password: str) -> bool:
 
 # Rules to recite: per-user random salt (embedded in the hash string),
 # memory-HARD function (Argon2id > bcrypt > PBKDF2; scrypt between),
-// ~100-250ms target, upgrade-on-login when params age, and NEVER
-// invent (ROT13, base64, unsalted MD5/SHA1 — the hall of shame on
-// every 'password leak postmortem' you'll be asked to analyze).`,
+# ~100-250ms target, upgrade-on-login when params age, and NEVER
+# invent (ROT13, base64, unsalted MD5/SHA1 — the hall of shame on
+# every 'password leak postmortem' you'll be asked to analyze).`,
     },
     {
       lang: "python",
@@ -155,10 +155,10 @@ def login(user, password: str) -> bool:
 
 # The attack this kills: timing side-channels on MAC/tag comparison —
 # compare byte-by-byte with early return leaks how many bytes matched,
-// and an attacker extends a forged tag byte-by-byte over requests.
+# and an attacker extends a forged tag byte-by-byte over requests.
 # Use hmac.compare_digest() in production (this is the demonstrative
 # form). Same reasoning applies to DB logins (timing oracle on
-// user-exists) — burn equal time on 'no such user' vs 'bad password'.`,
+# user-exists) — burn equal time on 'no such user' vs 'bad password'.`,
     },
     {
       lang: "python",
@@ -173,11 +173,11 @@ def login(user, password: str) -> bool:
     return "ok"
 
 # The subtlety interviews test: per-IP lockout lets an attacker LOCK
-// OUT victims (DoS primitive) and per-user limits allow password
-// spraying across many users. Production: per-account progressive
-// delays + device/IP heuristics + CAPTCHA/step-up MFA rather than
-// hard locks, and always distinguish 'locked' messaging policy
-// (silent vs notify) as a deliberate decision, not an accident.`,
+# OUT victims (DoS primitive) and per-user limits allow password
+# spraying across many users. Production: per-account progressive
+# delays + device/IP heuristics + CAPTCHA/step-up MFA rather than
+# hard locks, and always distinguish 'locked' messaging policy
+# (silent vs notify) as a deliberate decision, not an accident.`,
     },
   ],
 
@@ -270,10 +270,10 @@ class OrderIn(BaseModel):
 
 # Boundary-validation doctrine: parse-don't-validate at the edge —
 # one typed schema, allowlist patterns, range checks. Everything
-// downstream code receives is then WELL-FORMED by construction, so
-// inner code stops re-checking (and stops forgetting to). The
-// unvalidated-route is where injection, mass-assignment ('client
-// sent is_admin: true'), and integer-overflow bugs breed.`,
+# downstream code receives is then WELL-FORMED by construction, so
+# inner code stops re-checking (and stops forgetting to). The
+# unvalidated-route is where injection, mass-assignment ('client
+# sent is_admin: true'), and integer-overflow bugs breed.`,
     },
     {
       lang: "python",
@@ -291,11 +291,11 @@ def log_auth_event(event: str, user: str | None, req_id: str, ip: str) -> None:
     #         token_rotate, password_change, permission_denied
 
 # The IR questions logs must answer later: WHO did WHAT from WHERE
-// WHEN and WITH WHAT context (request id → correlate across services).
+# WHEN and WITH WHAT context (request id → correlate across services).
 # Anti-patterns: logging passwords/tokens 'for debugging' (that's the
-// next leak), no correlation ids (untraceable multi-hop), PII beyond
+# next leak), no correlation ids (untraceable multi-hop), PII beyond
 # need (GDPR collision), and security events at DEBUG level (invisible
-// in prod). Log the events, not the payloads.",
+# in prod). Log the events, not the payloads.`,
     },
   ],
 
@@ -317,10 +317,10 @@ def log_auth_event(event: str, user: str | None, req_id: str, ip: str) -> None:
     sleep(days=1)
 
 # The loop's real content is the decisions: dedupe (same root cause),
-// reachability-adjust CVSS (the number lies without context), SLA by
-// exploitability, and EXPLICIT acceptance with an owner. A backlog
-// with silent aging and no named accept-er is how 'known issue' and
-// 'breach' become the same sentence in the postmortem.`,
+# reachability-adjust CVSS (the number lies without context), SLA by
+# exploitability, and EXPLICIT acceptance with an owner. A backlog
+# with silent aging and no named accept-er is how 'known issue' and
+# 'breach' become the same sentence in the postmortem.`,
     },
     {
       lang: "python",
@@ -337,10 +337,10 @@ def log_auth_event(event: str, user: str | None, req_id: str, ip: str) -> None:
         vault.revoke(key, immediate=True) + page_oncall()
 
 # The practice interviewers reward: rotation as CI-scheduled routine
-// with overlap windows (no big-bang cutover), dynamic/ephemeral creds
-// wherever the pattern allows, and instant-revoke + blast-radius map
-// ready. The anti-pattern: one 3-year-old master key, unknown
-// consumers, rotated 'urgently' during an incident.`,
+# with overlap windows (no big-bang cutover), dynamic/ephemeral creds
+# wherever the pattern allows, and instant-revoke + blast-radius map
+# ready. The anti-pattern: one 3-year-old master key, unknown
+# consumers, rotated 'urgently' during an incident.`,
     },
   ],
 
@@ -375,10 +375,10 @@ def get_order(req, sess, order_id):
     return fetch_scoped(order_id, sess.org_id)   # resource-level check
 
 # The architecture point: centralize enforcement (decorators/policy
-// engine) so no endpoint 'forgot' it — and still bind the final
-// decision to the resource (fetch_scoped). Two layers, one policy,
-// every path covered; the 'some endpoints check' pattern is exactly
-// how IDOR fleets happen.`,
+# engine) so no endpoint 'forgot' it — and still bind the final
+# decision to the resource (fetch_scoped). Two layers, one policy,
+# every path covered; the 'some endpoints check' pattern is exactly
+# how IDOR fleets happen.`,
     },
   ],
 
@@ -397,12 +397,12 @@ def get_order(req, sess, order_id):
                                "req_id": req.id})   # opaque outside
 
 # Two disciplines in one place: (1) FAIL CLOSED on the security path —
-// if the auth middleware errors, deny, don't 'let it through to be
-// safe for uptime'. (2) Error surfaces are data-exfil channels:
-// stack traces leak paths/versions (targeted follow-up), timing leaks
-// user-existence, verbose field errors map your schema. Log richly
-// INSIDE, return opaquely OUTSIDE, and keep the request id so users
-// can reference the exact log line.`,
+# if the auth middleware errors, deny, don't 'let it through to be
+# safe for uptime'. (2) Error surfaces are data-exfil channels:
+# stack traces leak paths/versions (targeted follow-up), timing leaks
+# user-existence, verbose field errors map your schema. Log richly
+# INSIDE, return opaquely OUTSIDE, and keep the request id so users
+# can reference the exact log line.`,
     },
   ],
 
@@ -428,10 +428,10 @@ def transfer_safe(from_acct, to_acct, amt, db):
                    "WHERE id = %s", (amt, to_acct))
 
 # TOCTOU is the general form of many vulns: file checks (lstat→open
-// symlink swap), privilege checks then use, price checks then charge.
-// Every check-then-act on shared state needs atomicity (row locks,
-// transactions, or single-statement conditional updates) — otherwise
-// 'double-spend by racing the check' is a profitable attack.`,
+# symlink swap), privilege checks then use, price checks then charge.
+# Every check-then-act on shared state needs atomicity (row locks,
+# transactions, or single-statement conditional updates) — otherwise
+# 'double-spend by racing the check' is a profitable attack.`,
     },
   ],
 
@@ -460,10 +460,10 @@ def test_no_leaked_headers(client):
     assert not any("x-powered" in k.lower() or k.lower() == "server" for k in h)
 
 # Security regression tests are the only durable form of pentest
-// findings: every finding from every pentest becomes one of these.
-// The suite encodes the attack grammar (IDOR grid, verb matrix,
-// info-leak headers) so a refactor that re-opens an old hole fails
-// CI instead of waiting for next year's pentest to rediscover it.`,
+# findings: every finding from every pentest becomes one of these.
+# The suite encodes the attack grammar (IDOR grid, verb matrix,
+# info-leak headers) so a refactor that re-opens an old hole fails
+# CI instead of waiting for next year's pentest to rediscover it.`,
     },
   ],
 
