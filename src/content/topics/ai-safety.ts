@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["alignment", "interpretability", "evals", "guardrails", "red-teaming", "governance", "jailbreaks", "safety-filtering"],
   tagline: "Keeping increasingly capable AI systems behaving as intended — alignment, evaluations, red-teaming, and defense-in-depth guardrails.",
   year: 2022,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 35,
   author: "Multi-institution field (Anthropic, OpenAI, DeepMind, MILA + academia)",
 
