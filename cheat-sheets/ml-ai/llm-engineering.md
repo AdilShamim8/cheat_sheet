@@ -213,7 +213,7 @@ def eval_feature(runner, cases: list[Case], n: int = 3) -> Report:
 - [OpenAI — GPT best practices / cookbook](https://cookbook.openai.com/) — Practical recipes: structured output, function calling, RAG patterns, evals.
 - [LilLog — RAG deep-dives (Lilian Weng)](https://lilianweng.github.io/) — The best technical reference posts: retrieval, chunking, agent orchestration, hallucination.
 - [Chroma / Pinecone — hybrid search guides](https://www.pinecone.io/learn/hybrid-search-intro/) — Dense + sparse fusion, RRF, reranking explained with math and trade-offs.
-- [Hamel Husain — evals blog](https://hamel.dev/blog/evals/) — The practitioner's eval methodology: error analysis before metrics, building golden sets from real traffic.
+- [Hamel Husain — evals blog](https://hamel.dev/blog/posts/evals/) — The practitioner's eval methodology: error analysis before metrics, building golden sets from real traffic.
 - [vLLM docs](https://docs.vllm.ai/) — Open serving engine: PagedAttention, continuous batching — how the latency/cost math actually works.
 - [LangChain / LlamaIndex docs](https://python.langchain.com/docs/) — The dominant orchestration frameworks; read for patterns, not as architecture law.
 - [Karpathy — Intro to LLMs (video/notes)](https://karpathy.ai/) — The clean mental model of tokens/training/scaling for engineers coming from outside ML.
