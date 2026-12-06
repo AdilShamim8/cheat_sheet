@@ -1,6 +1,6 @@
 # Cheat Sheet — Complete Reference Collection
 
-**46 expert-level cheat sheets** exported from [cheat_sheet](https://github.com/AdilShamim8/cheat_sheet) · live site: <https://cheat-sheet-drab-rho.vercel.app> · exported 2026-11-08
+**54 expert-level cheat sheets** exported from [cheat_sheet](https://github.com/AdilShamim8/cheat_sheet) · live site: <https://cheat-sheet-drab-rho.vercel.app> · exported 2026-12-06
 
 ## { } Languages
 
@@ -50,6 +50,9 @@ Frameworks for training, serving, and reasoning about ML systems.
 | 4 | [scikit-learn](ml-ai/scikit-learn.md) | ML / AI | Uniform fit/predict interface for classical ML — the default for tabular data, baselines, and preprocessing pipelines. |
 | 5 | [pandas](ml-ai/pandas.md) | ML / AI | The Python dataframe library — ingest, clean, transform, and aggregate tabular data at practical scale. |
 | 6 | [NumPy](ml-ai/numpy.md) | ML / AI | The N-dimensional array library — the memory layout and vectorized kernel everything in Python data runs on. |
+| 7 | [ML Fundamentals](ml-ai/ml-fundamentals.md) | ML / AI | The theory that survives every framework change — learning theory, loss functions, regularization, evaluation, and the diagnosis loop. |
+| 8 | [Transformers](ml-ai/transformers.md) | ML / AI | The architecture that ate machine learning — self-attention, the tensor shapes behind every 'Attention Is All You Need' diagram, and the systems tricks that make it scale. |
+| 9 | [LLM Engineering](ml-ai/llm-engineering.md) | ML / AI | Building systems on top of large language models — context engineering, retrieval, agents, structured output, evals, and serving economics. |
 
 ## ⌬ Systems & Architecture
 
@@ -58,6 +61,8 @@ Designing distributed systems — the concepts that outlast any single tool.
 | # | Sheet | Tier | One-liner |
 | --- | --- | --- | --- |
 | 1 | [System Design](systems/system-design.md) | Systems | Designing distributed systems — the concepts that outlast any single framework, cloud, or interview cycle. |
+| 2 | [Algorithms & Data Structures](systems/algorithms.md) | Systems | The interview canon — complexity analysis, core data structures, algorithm families, and the pattern-matching that turns unknown problems into known ones. |
+| 3 | [MLOps](systems/mlops.md) | Systems | Shipping models as production software — reproducible pipelines, deployment patterns, monitoring, and the operational lifecycle around ML systems. |
 
 ## ≡ Topics
 
@@ -75,4 +80,7 @@ Everything else engineers reach for daily: Git, Docker, Linux, networking, DevOp
 | 8 | [PostgreSQL](topics/postgresql.md) | Topic | The advanced open-source relational database — MVCC, rich types, and the engine behind everything from SaaS to analytics. |
 | 9 | [Redis](topics/redis.md) | Topic | In-memory data structure store — the default cache, and much more: locks, queues, rate limits, leaderboards. |
 | 10 | [Kubernetes](topics/kubernetes.md) | Topic | The container orchestrator — declarative desired state, self-healing workloads, and the API every cloud speaks. |
+| 11 | [AI Safety](topics/ai-safety.md) | Topic | Keeping increasingly capable AI systems behaving as intended — alignment, evaluations, red-teaming, and defense-in-depth guardrails. |
+| 12 | [Cybersecurity](topics/cybersecurity.md) | Topic | Building and breaking systems safely — threat modeling, the exploit canon, authentication/crypto done right, and incident response as engineering. |
+| 13 | [Interview Strategy](topics/interview-strategy.md) | Topic | The meta-game — how preparation, communication protocol, and negotiation strategy determine outcomes that raw skill alone doesn't. |
 
