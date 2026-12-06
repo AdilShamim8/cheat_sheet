@@ -195,7 +195,7 @@ def sgd(X, y, lr=0.1, epochs=100, batch=32, seed=0):
   ],
 
   goDeeper: [
-    { title: "Hastie/Tibshirani/Friedman — Elements of Statistical Learning", url: "https://hastie.su.domains/ElemStatLearn/", note: "The canonical theory text (free PDF): bias-variance, regularization theory, additive models — the source of most interview theory." },
+    { title: "Hastie/Tibshirani/Friedman — Elements of Statistical Learning", url: "https://link.springer.com/book/10.1007/978-0-387-84858-7", note: "The canonical theory text (free PDF): bias-variance, regularization theory, additive models — the source of most interview theory." },
     { title: "scikit-learn user guide", url: "https://scikit-learn.org/stable/user_guide.html", note: "The model-selection and evaluation chapters are the best practical write-up of CV/leakage discipline anywhere." },
     { title: "Andrew Ng — Machine Learning (CS229 lectures)", url: "https://cs229.stanford.edu/", note: "The clearest first-principles derivation path: GLMs, VC theory, bias-variance; notes are gold." },
     { title: "Kaggle Learn — Intermediate ML", url: "https://www.kaggle.com/learn/intermediate-machine-learning", note: "Leakage and CV practice on real datasets — the fastest hands-on for the diagnosis loop." },
