@@ -1,6 +1,6 @@
 # Go
 
-**Category:** Languages · **Tier:** Tier 1 · Core · **Tags:** static-typing, compiled, concurrent, gc, backend, cloud-native, simple · **First released:** 2009 · **Author:** Google (Robert Griesemer, Rob Pike, Ken Thompson) · **Last updated:** 2026-11
+**Category:** Languages · **Tier:** Tier 1 · Core · **Tags:** static-typing, compiled, concurrent, gc, backend, cloud-native, simple · **First released:** 2009 · **Author:** Google (Robert Griesemer, Rob Pike, Ken Thompson) · **Last updated:** 2026-12
 
 > A small, statically-typed, GC'd language with built-in concurrency — the default for cloud-native back-ends and CLIs.
 
@@ -906,6 +906,26 @@ func TestMain(m *testing.M) {
 10. **When should you use a pointer receiver vs a value receiver?** *(easy)*
 
    Pointer receiver when the method mutates the receiver, the struct is large (avoid copy), or you need shared mutable state. Value receiver when the struct is small and immutable, or you want the method to work on both T and *T (Go auto-promotes value to pointer). Pick one per type and stick with it — mixing leads to interface-implementation confusion. The standard library mostly uses pointer receivers for non-trivial types.
+
+11. **Walk through what happens at compile time for `go build` — imports, inlining, and why the binary is fat.** *(medium)*
+
+   Type-checked → imported packages parsed ONCE (export data per package, the compiled interface not source), then the SSA-based compiler backend per function with: inlining of small leaf functions (cost-threshold based — cheap calls collapse), escape analysis (every variable: stack or heap — THE allocation decision that follows you in every pprof), dead-code elimination. The runtime is linked in statically: net/http → TLS → crypto → unicode tables — a hello-world with fmt lands at ~1-2MB, a real server at 10-30MB. No dynamic loading (no dlopen for Go code — plugins exist but are fragile; CGo loads shared C libs). Interview closes: 'why is my binary 20MB' = static runtime + no dead-library elimination across the boundary + DWARF (strip with -ldflags="-s -w" for ~30% smaller); and 'why doesn't Go have templates/macros' = the deliberate import-once + fast-compile contract — the language traded metaprogramming for build speed and cross-binary reproducibility.
+
+12. **Goroutines and the scheduler — what is the M:N model and what are the preemption guarantees?** *(hard)*
+
+   GMP: Gs (goroutines — 2KB growable stacks, cheap to spawn) queued on Ms (OS threads) via Ps (processors = GOMAXPROCS logical slots holding run queues). It's M:N scheduling: N goroutines on M threads — a goroutine yielding at channel ops/locks/syscalls lets thousands run on a few threads (cooperative). Preemption story: pre-1.14, ONLY cooperative (a tight loop with no yield could STARVE others — the famous loop bug); 1.14+ added async preemption via signals — the runtime can now preempt a CPU-spinning goroutine. Syscall handling: the P detaches so the thread blocks in the kernel without stalling the queue (network poller for netpoll — the reason IO code doesn't block threads). Interview depth: GOMAXPROCS tuning (containers with CPU quotas: the 1.22+ cgroup awareness story — set it right or the scheduler over-subscribes and latency multiplies); stack growth (morestack, copying stack — pointers can't live in Go stacks because stacks MOVE, which is why cgo pointer rules are strict).
+
+13. **What does `go vet`/race detector actually catch — and what does the race detector MISS?** *(medium)*
+
+   The race detector instruments memory accesses with vector clocks (happens-before based) and reports unsynchronized conflicting accesses at RUNTIME — only paths EXECUTED are checked (coverage-limited: a race on the error path that tests never take is invisible). Cost: 5-15x slower + big memory (run it in CI with load, not just unit tests). What it misses: races not exercised, races on non-memory resources (file/ops-level 'check-then-act' — two goroutines see flag unset and both do the DB write), and it does NOT prove absence. The static layer: go vet catches common wrongness (copy locks, printf mismatches); the discipline layer: -race in CI as a gate, tests written to exercise concurrency paths (parallel subtests), and code review for the check-then-act class the detector can't see. Interview close: 'the race detector is a happens-before oracle, not a prover — pair it with load tests; and atomic.Bool/mutex around the flag is cheaper than the bug you'll ship without it.'
+
+14. **Explain slices' growth and the sharing bug family.** *(medium)*
+
+   Slice = pointer + len + cap (a view, not a box). append: if cap suffices, writes in place; else allocates a NEW array (~2x old cap, grows by doubling-ish with a size-class table for larger slices) and copies. The bug family (all the same mechanism — two slices sharing a backing array): (1) append-borrow: 'b := a[:len(a):cap(a)]' limits cap so append from b copies (the a[:len:cap] three-index form is THE fix); (2) two-slice writes: s1 and s2 overlapping — writes through one appear in the other; (3) the shared-buffer API: getting a slice from a pooled/reader-backed buffer and holding it — the pool reuses it under you (the http handler []byte body-reuse class — only valid within the handler); (4) reslice-after-grow: s2 := s[:5], then s = append(s, ...) grows away from s2 — s2 still sees the OLD array (or worse, the shared region). The deep point: slices are views over arrays, NOT containers — every 'gotcha' is that one fact. Interview close: full slice expressions a[:n:m] bound the cap explicitly — say it as the memory-safety idiom.
+
+15. **Why is `nil` a dozen things in Go, and what are the nil pitfalls?** *(hard)*
+
+   nil is the zero value of pointer-ish types: pointers, maps, slices (nil — no backing), channels, funcs, interfaces. The semantic splits: nil map = reads OK (zero values), writes PANIC; nil slice = safe everywhere (append, range, len — just empty); nil pointer = deref panics, method calls still work (value receivers on a nil *T: the receiver is nil, method may handle it — 'nil-safe' receivers are a real pattern, e.g. (*T)(nil).Method()); nil func = call panics; nil channel = send/receive blocks FOREVER (not a panic — a deadlock in select contexts!); closed channel = recv returns zero immediately. The interface nil trap: a non-nil INTERFACE holding a nil *T is NOT nil interface (typed-nil — the classic 'func returns *T=nil as error and err != nil is true') — the #1 Go bug of all time. The reflection/JSON adjacency: TypeOf(nil interface) panics. Interview close: recite the map/channel/interface traps — the 'nil has per-type semantics, and interfaces carry TYPE' sentence is the whole field.
 
 ## When to Choose This
 
