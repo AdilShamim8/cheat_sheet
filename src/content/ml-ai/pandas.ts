@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "The Python dataframe library — ingest, clean, transform, and aggregate tabular data at practical scale.",
   year: 2008,
   author: "Wes McKinney",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 27,
 
   tldr: [
