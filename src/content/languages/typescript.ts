@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "A statically-typed superset of JavaScript that compiles to portable JS — the default for large web codebases.",
   year: 2012,
   author: "Microsoft (Anders Hejlsberg)",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
 
   tldr: [
