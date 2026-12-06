@@ -2,7 +2,7 @@
 
 **Premium, fast-loading developer reference platform.** Maximum signal, minimum noise — the 20% of knowledge that resolves 80% of real-world usage, distilled for working engineers who need fast recall, not tutorials.
 
-Built with Next.js 16 + TypeScript + Tailwind CSS 4. Three switchable themes. Nine UI languages. **46 references × 20 sections each** — every page is an expert-level deep dive.
+Built with Next.js 16 + TypeScript + Tailwind CSS 4. Three switchable themes. Nine UI languages. **54 references × 20 sections each** — every page is an expert-level deep dive.
 
 ---
 
@@ -31,14 +31,14 @@ npx tsc --noEmit
 
 ## What's inside (v2)
 
-46 references organized into 4 categories:
+54 references organized into 4 categories:
 
 | Category | Count | Examples |
 |---|---|---|
 | **Languages** | 29 | Python, JavaScript, TypeScript, C++, C, Java, C#, Go, Rust, Ruby, PHP, Swift, Kotlin, Dart, R, SQL, Bash, Scala, Objective-C, Perl, Lua, Julia, MATLAB, Haskell, Elixir, Clojure, Assembly, Fortran, VBA |
-| **ML / AI** | 6 | PyTorch, TensorFlow, Keras, scikit-learn, pandas, NumPy |
-| **Systems & Architecture** | 1 | System Design |
-| **Topics** | 10 | Git, Docker, Linux, Networking, DevOps / CI-CD, React, Node.js, PostgreSQL, Redis, Kubernetes |
+| **ML / AI** | 10 | PyTorch, TensorFlow, Keras, scikit-learn, pandas, NumPy, Transformers, LLM Engineering, ML Fundamentals, + AI Safety (below) |
+| **Systems & Architecture** | 3 | System Design, Algorithms & DSA, MLOps |
+| **Topics** | 12 | Git, Docker, Linux, Networking, DevOps / CI-CD, React, Node.js, PostgreSQL, Redis, Kubernetes, AI Safety, Interview Strategy |
 
 Each reference follows the **20-section 80/20 expert template**:
 
@@ -322,7 +322,7 @@ MIT
 
 ## Content coverage (Nov 2026)
 
-46 references, all refreshed against primary sources on 2026-11-08:
+54 references, all refreshed against primary sources on 2026-12-06:
 
 - **Languages (29)** — Python 3.15 · TypeScript 7.0 · Go 1.27 · Java 26 · Rust 1.99 · C# 14/.NET 10 · Swift 6.4 · Kotlin 2.4.20 · Ruby 4.0 · PHP 8.5 · Elixir 1.20 · Dart 3.13 · C23/C2y · C++26 · and 16 more.
 - **ML/AI (6)** — PyTorch 2.15 · TensorFlow 2.21 · Keras 3.15 · scikit-learn 1.9 · pandas 3.1 · NumPy 2.5.
@@ -343,7 +343,7 @@ Every version claim on this site was checked against a primary source on the dat
 
 **Is the content English-only?** The UI localizes into 9 languages; reference content stays English (code is universal).
 
-**How often is it updated?** Version histories track current stable releases; the Nov 2026 refresh updated all 46 pages.
+**How often is it updated?** Version histories track current stable releases; the Dec 2026 refresh updated all 54 pages.
 
 **Can I contribute?** Yes — see CONTRIBUTING.md; one-page PRs with verified facts merge fastest.
 
@@ -365,6 +365,6 @@ Open a GitHub issue (bug, content correction, or new-sheet request — templates
 
 ## Project stats (Nov 2026)
 
-- 46 references, 20 sections each, 9 UI languages, 3 themes
+- 54 references, 20 sections each, 9 UI languages, 3 themes
 - 300+ commits in the November 2026 refresh
 - Content validation in CI (schema contract on every PR)
