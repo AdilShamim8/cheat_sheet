@@ -729,6 +729,63 @@ for h in $(cat hosts.txt); do
 done`,
     },
   ],
+
+  // ─── §12 Functions & callables (netcat as reusable probes) ─────────
+  functions: [
+    {
+      lang: "bash",
+      caption: "A port-check function — build once, source everywhere",
+      code: `check_port() {
+  local host=$1 port=$2 timeout=2
+  (exec 3<>/dev/tcp/"$host"/"$port") 2>/dev/null && { echo "open  $host:$port"; exec 3>&-; return 0; }
+  echo "closed $host:$port" >&2; return 1
+}
+
+# Same probe everywhere: scripts, CI smoke tests, on-call runbooks.
+check_port db.internal 5432 || alert "postgres down"
+check_port api.internal 443  || alert "edge down"
+
+# Pure-ish: reads args, writes one line, returns a status — the three
+# properties that make a shell function worth reusing instead of
+# copy-pasting a curl one-liner into ten scripts.`,
+    },
+    {
+      lang: "bash",
+      caption: "tcpdump filter builder — composition over 80-char one-liners",
+      code: `# Compose filters from named pieces instead of one giant string
+flt_host="host 10.0.1.42"
+flt_port="and tcp port 5432"
+sudo tcpdump -i eth0 -nn -w db.pcap $flt_host $flt_port
+
+# The same idea as function parameters: the pieces are individually
+# testable ('echo' them first), greppable, and diff-able in code review.
+#tcpdump filter order does not matter semantically, but keep host first
+#so the BPF compiler can short-circuit earlier on cheaper comparisons.`,
+    },
+    {
+      lang: "python",
+      caption: "A subnet calculator as a real function with typed inputs/outputs",
+      code: `import ipaddress as ip
+
+def summarize(cidrs: list[str]) -> ip.IPv4Network:
+    """Collapse overlapping CIDRs -> minimal covering supernets."""
+    nets = sorted(ip.ip_network(c) for c in cidrs)
+    out: list[ip.IPv4Network] = [nets[0]]
+    for n in nets[1:]:
+        last = out[-1]
+        if n.subnet_of(last):          # swallowed: keep the bigger net
+            continue
+        if n.overlaps(last) and n.netmask > last.netmask:
+            out[-1] = last.supernet()   # merge siblings under new parent
+        else:
+            out.append(n)
+    return out[0] if len(out) == 1 else ip.collapse_addresses(out)
+
+# Named inputs, one return, no hidden global state — this is why the
+# network side of infra code ends up in Python while the packet side
+# stays in tcpdump: each tool sits where its abstraction level fits.`,
+    },
+  ],
 };
 
 export default sheet;
