@@ -195,7 +195,7 @@ def sgd(X, y, lr=0.1, epochs=100, batch=32, seed=0):
 
 ## Go Deeper
 
-- [Hastie/Tibshirani/Friedman — Elements of Statistical Learning](https://hastie.su.domains/ElemStatLearn/) — The canonical theory text (free PDF): bias-variance, regularization theory, additive models — the source of most interview theory.
+- [Hastie/Tibshirani/Friedman — Elements of Statistical Learning](https://link.springer.com/book/10.1007/978-0-387-84858-7) — The canonical theory text (free PDF): bias-variance, regularization theory, additive models — the source of most interview theory.
 - [scikit-learn user guide](https://scikit-learn.org/stable/user_guide.html) — The model-selection and evaluation chapters are the best practical write-up of CV/leakage discipline anywhere.
 - [Andrew Ng — Machine Learning (CS229 lectures)](https://cs229.stanford.edu/) — The clearest first-principles derivation path: GLMs, VC theory, bias-variance; notes are gold.
 - [Kaggle Learn — Intermediate ML](https://www.kaggle.com/learn/intermediate-machine-learning) — Leakage and CV practice on real datasets — the fastest hands-on for the diagnosis loop.
