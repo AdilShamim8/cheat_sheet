@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["static-typing", "jvm", "gc", "oop", "enterprise", "backend", "portable"],
   tagline: "A statically-typed, GC'd, JVM-based language with a vast enterprise ecosystem — the default for large back-end systems on the JVM.",
   year: 1995,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "James Gosling (Sun Microsystems)",
 
