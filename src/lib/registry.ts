@@ -64,6 +64,7 @@ import postgresql from "@/content/topics/postgresql";
 import redis from "@/content/topics/redis";
 import kubernetes from "@/content/topics/kubernetes";
 import aiSafety from "@/content/topics/ai-safety";
+import llmEngineering from "@/content/ml-ai/llm-engineering";
 
 export const ALL_SHEETS: CheatSheet[] = [
   // Tier 1
@@ -78,7 +79,7 @@ export const ALL_SHEETS: CheatSheet[] = [
   systemDesign,
   // Topics
   git, docker, linux, networking, devops, react, nodejs, postgresql, redis, kubernetes,
-  aiSafety,
+  aiSafety, llmEngineering,
 ];
 
 export const SHEETS_BY_SLUG: Record<string, CheatSheet> = Object.fromEntries(
