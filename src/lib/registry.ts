@@ -66,6 +66,7 @@ import postgresql from "@/content/topics/postgresql";
 import redis from "@/content/topics/redis";
 import kubernetes from "@/content/topics/kubernetes";
 import aiSafety from "@/content/topics/ai-safety";
+import cybersecurity from "@/content/topics/cybersecurity";
 import llmEngineering from "@/content/ml-ai/llm-engineering";
 
 export const ALL_SHEETS: CheatSheet[] = [
@@ -79,7 +80,7 @@ export const ALL_SHEETS: CheatSheet[] = [
   pytorch, tensorflow, keras, scikitLearn, pandas, numpy, mlFundamentals,
   // Topics
   git, docker, linux, networking, devops, react, nodejs, postgresql, redis, kubernetes,
-  aiSafety, llmEngineering,
+  aiSafety, llmEngineering, cybersecurity,
   // Systems
   systemDesign, algorithms,
 ];
