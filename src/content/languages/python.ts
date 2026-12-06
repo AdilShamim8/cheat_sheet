@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "Batteries-included, dynamically-typed language — the default for scripting, data/ML, and backend services.",
   year: 1991,
   author: "Guido van Rossum",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
 
   tldr: [
