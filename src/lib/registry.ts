@@ -50,6 +50,7 @@ import pandas from "@/content/ml-ai/pandas";
 import numpy from "@/content/ml-ai/numpy";
 
 // Systems & architecture
+import aiSafety from "@/content/topics/ai-safety";
 import systemDesign from "@/content/systems/system-design";
 
 // Topics hub (tools & platforms engineers use daily — grows indefinitely)
