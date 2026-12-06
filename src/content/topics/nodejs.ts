@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "JavaScript on the server — a V8-powered, event-loop-first runtime for APIs, tooling, and everything npm touches.",
   year: 2009,
   author: "Ryan Dahl",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 29,
 
   tldr: [
