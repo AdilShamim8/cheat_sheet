@@ -9,7 +9,7 @@ const sheet: CheatSheet = {
   tagline: "In-memory data structure store — the default cache, and much more: locks, queues, rate limits, leaderboards.",
   year: 2009,
   author: "Salvatore Sanfilippo (antirez)",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 26,
 
   tldr: [
