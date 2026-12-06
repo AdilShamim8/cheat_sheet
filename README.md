@@ -345,6 +345,8 @@ Every version claim on this site was checked against a primary source on the dat
 
 **How often is it updated?** Version histories track current stable releases; the Dec 2026 refresh updated all 54 pages.
 
+**Interview selection focus (v3.0):** every sheet now carries 12-17 interview questions with model answers — 760+ across the library. The new Interview Strategy sheet covers the meta-game: preparation cadence, in-room protocol, stuck-recovery scripts, negotiation mechanics. New AI-era sheets (AI Safety, LLM Engineering, Transformers, ML Fundamentals) target the highest-demand 2026 interview topics.
+
 **Can I contribute?** Yes — see CONTRIBUTING.md; one-page PRs with verified facts merge fastest.
 
 ## Scripts
