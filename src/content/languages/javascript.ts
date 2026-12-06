@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["dynamic", "interpreted", "web", "async", "event-loop", "frontend", "backend"],
   tagline: "The only native language of the browser — runs the web front-end and, via Node.js, a vast slice of back-ends and tooling.",
   year: 1995,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Brendan Eich",
 
