@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["static-typing", "compiled", "systems", "manual-memory", "portable", "low-level"],
   tagline: "Portable assembly with types — the lingua franca of operating systems, embedded systems, and FFI boundaries.",
   year: 1972,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Dennis Ritchie",
 
