@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["llm", "rag", "prompting", "agents", "fine-tuning", "evals", "inference", "context-engineering"],
   tagline: "Building systems on top of large language models — context engineering, retrieval, agents, structured output, evals, and serving economics.",
   year: 2023,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 35,
   author: "Field practice (OpenAI, Anthropic, Meta, Google engineering blogs + community)",
 
