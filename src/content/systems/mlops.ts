@@ -8,7 +8,7 @@ const sheet: CheatSheet = {
   tags: ["pipelines", "deployment", "monitoring", "drift", "reproducibility", "serving", "cicd", "interview"],
   tagline: "Shipping models as production software — reproducible pipelines, deployment patterns, monitoring, and the operational lifecycle around ML systems.",
   year: 2018,
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   readingTime: 30,
   author: "Field practice (Google's 'Hidden Technical Debt in ML Systems' lineage + tooling ecosystem)",
 
